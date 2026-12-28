@@ -3092,7 +3092,7 @@ function bookCard(b){
   return `<button class="cup page ${pos>=end?'on':(i===done?'next':'')}" data-act="book:cell" data-id="${b.id}" data-arg="${i}" aria-label="القراءة ${i+1} لحد صفحة ${end}">${end}</button>`;}).join('');
  return `<div class="card"><h3><span class="l">📖 ${esc(b.title)}</span><button class="btn ico" data-act="book:edit" data-id="${b.id}">${ic('edit')}</button><button class="btn ico dng" data-act="book:del" data-id="${b.id}" aria-label="امسح الكتاب">${ic('trash')} مسح</button></h3>
   <div class="row between sm"><span>صفحة <b>${pos}</b> من ${b.total}</span><b style="color:var(--acc)">${bookPct(b)}%</b></div>
-  <div class="bar thick"><i style="width:${bookPct(b)}%"></i></div>
+  <div class="bar thick" ${b.pdf?`data-act="bk:open" data-id="${b.id}" style="cursor:pointer;height:16px"`:''}><i style="width:${bookPct(b)}%"></i></div>
   <div class="row between xs mut"><span>${done} من ${n} قراءة (${b.chunk} صفحة)</span><span>${b.round>1?'القراءة رقم '+b.round+' للكتاب':''}</span></div>
   <div class="cups pages">${cells}</div>
   <div class="xs mut">${finished?'🎉 خلصت الكتاب':bookPlan(b)+' · الرقم = الصفحة اللي هتقف عندها'}</div>
@@ -3322,7 +3322,7 @@ function progressCard(k,d,cups,goal){
 function booksCard(){
  const list=activeBooks();
  return `<div class="card"><h3><span class="l">كتبي</span><button class="btn ico" data-act="go" data-id="read">التفاصيل</button></h3>
-  ${list.map(b=>`<button class="bookline" data-act="book:page" data-id="${b.id}">${pbar('b'+b.id,'📖 '+b.title,bookPos(b),b.total,'ص '+bookPos(b))}</button>`).join('')||'<button class="btn wide" data-act="go" data-id="read">ضيف كتاب</button>'}
+  ${list.map(b=>`<button class="bookline" data-act="${b.pdf?'bk:open':'book:page'}" data-id="${b.id}">${pbar('b'+b.id,'📖 '+b.title,bookPos(b),b.total,'ص '+bookPos(b))}</button>`).join('')||'<button class="btn wide" data-act="go" data-id="read">ضيف كتاب</button>'}
   ${list.length?'<div class="xs mut">اضغط على الكتاب واكتب وقفت عند صفحة كام.</div>':''}</div>`;
 }
 function streakCard(k){
