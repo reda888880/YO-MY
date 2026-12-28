@@ -220,7 +220,7 @@ body.has-bg .sec-h,body.has-bg .wrap>.row{background:color-mix(in srgb,var(--car
 .c14{display:flex;gap:3px;height:44px;margin-top:6px;direction:rtl}.c14 span{flex:1;display:flex;align-items:flex-end;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}.c14 span.now{outline:1px solid #bef264}.c14 i{display:block;width:100%;background:#a3e635}
 #qreader{position:fixed;inset:0;z-index:45;background:#0b1210;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#qpage{flex:1;overflow:auto;background:#fff}#qpage canvas{display:block;width:100%;height:100%}#qpage{position:relative;overscroll-behavior:contain}.qp{aspect-ratio:515.52/792;margin:0 auto 6px}.qdone{display:block;margin:16px auto 32px}.qbar{display:flex;gap:8px;justify-content:space-between;padding:8px}.qbar .btn{flex:1}
 #qpage{direction:ltr}#qreader[data-light=cream] #qpage{background:#f3e9cf}#qreader[data-light=cream] canvas{mix-blend-mode:multiply}#qreader[data-light=night] #qpage{background:#000}#qreader canvas{filter:contrast(1.25)}#qreader[data-light=night] canvas{filter:contrast(1.25) invert(.9) hue-rotate(180deg)}
-.q-hero{text-align:center}.q-num{font-size:46px;font-weight:800;color:#a3e635}
+#qnum{white-space:nowrap}.q-hero{text-align:center}.q-num{font-size:46px;font-weight:800;color:#a3e635}
 body.look2.plain-bg #bgl{display:none}body.look2{background:#0c1110}
 body.look2 .card{background:#151c1a;border:0;border-radius:20px;box-shadow:none}
 body.look2 .h2card{display:flex;gap:18px;align-items:center;padding:20px;border-radius:24px;background:linear-gradient(135deg,#1d2b17,#141b19);margin-bottom:12px}
@@ -228,6 +228,28 @@ body.look2 .h2card{display:flex;gap:18px;align-items:center;padding:20px;border-
 .h2txt{display:flex;flex-direction:column;gap:4px;color:#dfe8e4;font-size:13px}.h2txt b{font-size:22px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.t2{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;background:#151c1a;border:0;border-radius:20px;padding:14px;color:#eef4f1;font:inherit;cursor:pointer}.t2 svg{width:22px;height:22px;color:#a3e635}.t2 span{font-size:12px;opacity:.7}.t2 b{font-size:22px}.t2 small{font-size:11px;opacity:.55}.t2 .bar{width:100%;margin:6px 0 0}
 body.look2 .ring,body.look2 #hdrtop .ring{display:none}
+#ticker{margin:14px 0 12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tk{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;padding:14px 16px 12px;color:#f4f7f2;background:linear-gradient(135deg,#1c2a22,#0d1315 70%);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)}
+.tk::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--cardbg,none) center 28%/cover no-repeat;opacity:.72;filter:saturate(.85) contrast(1.08)}
+.tk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(9,17,13,.82),rgba(12,24,17,.5) 55%,rgba(30,58,24,.3)),linear-gradient(0deg,rgba(8,14,12,.55),transparent 60%)}
+.tk-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tk-brand{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1.5px;color:#cfe9a8}.tk-brand i{width:1px;height:12px;background:rgba(255,255,255,.3)}
+.tk button{font:inherit;cursor:pointer;color:inherit;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);border-radius:999px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),background .25s,box-shadow .25s}
+.tk button:active{transform:scale(.93);background:rgba(255,255,255,.2)}
+.tk .tk-add{font-size:12px;padding:5px 13px}
+.tk-mid{min-height:78px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px 0}
+.tk-t{font-size:20px;font-weight:800;line-height:1.45;overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.tk-when{font-size:12.5px;color:#c5d1ca}.tk-when.late{color:#ffc48a}
+.tk-b{display:flex;gap:8px}.tk .tk-btn{flex:1;min-height:42px;font-size:13.5px}
+.tk .tk-btn.main{flex:1.35;border-color:transparent;background:linear-gradient(135deg,#c4f56a,#84cc16);color:#14230a;font-weight:800;box-shadow:0 6px 16px rgba(132,204,22,.35)}
+.tk .tk-btn.del{color:#ffb4a8}
+.tk-foot{display:flex;align-items:center;gap:10px;margin-top:11px;font-size:11px;color:#aebbb3;direction:ltr}
+.tk-line{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}.tk-line i{display:block;height:100%;background:#a3e635;transform-origin:right;animation:tkl 10s linear both}
+#ticker:active .tk-line i{animation-play-state:paused}
+.tk-empty{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.tk-next{animation:tkn .6s cubic-bezier(.2,.8,.2,1)}.tk-prev{animation:tkp .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes tkn{from{transform:translateX(70%) scale(.94);opacity:0}}@keyframes tkp{from{transform:translateX(-70%) scale(.94);opacity:0}}
+@keyframes tkl{from{transform:scaleX(0)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 </head>
@@ -479,7 +501,6 @@ function renderHeader(){
 function secTitle(v){const s=S.sections.find(x=>x.key===v);return s?s.title:'حياتي';}
 const NAV_KEYS=['today','workout','habits','tasks'];
 function navList(){
- if(S.settings.look!=='classic') return ['today','salah','mushaf','workout'].map(k=>S.sections.find(x=>x.key===k)).filter(Boolean);
  const vis=S.sections.filter(function(s){return s.visible!==false;});
  return vis.slice(0,4);
 }
@@ -494,7 +515,7 @@ function render(){
  applyTheme(); renderHeader(); renderNav();
  if(!S.view||S.view==='home') S.view='today';
  const v=S.view;
- const map={today:()=>isNew()?vToday2():vToday(),salah:vSalah,mushaf:vMushaf,report:vReport,read:vRead,compass:vCompass,home:vToday,workout:vWorkout,tasks:vTasks,goals:vGoals,matrix:vMatrix,month:vMonth,health:vHealth,money:vMoney,meters:vMeters,family:vFamily,habits:vHabits,learn:vLearn,work:vWork,review:vReview,notes:vNotes,numbers:vNumbers,apps:vApps,reminders:vReminders,dbs:vDbs,search:vSearch,maps:vMaps,log:vLog,settings:vSettings};
+ const map={today:()=>tickerBox()+(isNew()?vToday2():vToday()),salah:vSalah,mushaf:vMushaf,report:vReport,read:vRead,compass:vCompass,home:vToday,workout:vWorkout,tasks:vTasks,goals:vGoals,matrix:vMatrix,month:vMonth,health:vHealth,money:vMoney,meters:vMeters,family:vFamily,habits:vHabits,learn:vLearn,work:vWork,review:vReview,notes:vNotes,numbers:vNumbers,apps:vApps,reminders:vReminders,dbs:vDbs,search:vSearch,maps:vMaps,log:vLog,settings:vSettings};
  let fn=map[v];
  if(!fn && S.custom && S.custom[v]) fn=function(){return vCustom(v);};
  if(!fn) fn=vToday;
@@ -1585,7 +1606,7 @@ const ACT={
   const r=await ask('تعديل الميعاد',[{name:'title',label:'الميعاد',type:'text',value:a.title},
    {name:'date',label:'اليوم',type:'date',value:a.date},{name:'time',label:'الساعة',type:'time',value:a.time||''},
    {name:'note',label:'تفاصيل',type:'text',value:a.note||''}],'حفظ','مسح الميعاد');
-  if(!r)return;
+  if(!r)return; a.lastFired='';
   if(r.__del){if(await DEL_('تمسح الميعاد ده؟')){S.appts=S.appts.filter(x=>x.id!==id);save();render();}return;}
   a.title=r.title||a.title;a.date=r.date||a.date;a.time=r.time;a.note=r.note;save();render();},
  'goal:add':async()=>{const p=periods(today());
@@ -1789,7 +1810,7 @@ const ACT={
   if(r.__del){ if(await DEL_('تمسح التنبيه ده؟')){ S.reminders=S.reminders.filter(y=>y.id!==id); save(); render(); } return; }
   x.time=r.time||x.time; x.label=r.label||x.label; x.lastFired=''; save(); render(); },
  'rem:toggle':id=>{ const x=S.reminders.find(y=>y.id===id); if(!x)return; x.on=x.on===false; save(); render(); },
- 'rem:test':()=>{ if(!beep()) alert('الصوت مش متاح على المتصفح ده.'); },
+ 'rem:test':()=>{ ringStart(); setTimeout(ringStop,5000); },
  'rem:perm':async()=>{ if(!notifSupported())return; try{ await Notification.requestPermission(); render(); }catch(e){} },
  'bell:close':()=>closeBell(),
  'close':()=>closeOv()
@@ -1973,16 +1994,14 @@ function beep(){
 }
 function notifSupported(){ return (typeof Notification!=='undefined') && location.protocol==='https:'; }
 let bellTimer=null, bellRings=0;
-function closeBell(){ const el=$('#bell'); if(el){ el.style.display='none'; el.innerHTML=''; } if(bellTimer){ clearInterval(bellTimer); bellTimer=null; } }
+function closeBell(){ ringStop(); const el=$('#bell'); if(el){ el.style.display='none'; el.innerHTML=''; } if(bellTimer){ clearInterval(bellTimer); bellTimer=null; } }
 function fireReminder(r){
  r.lastFired=today(); save();
  const el=$('#bell');
  el.innerHTML='<div class="in"><div class="t"><b>'+esc(r.label||'تنبيه')+'</b><div class="xs">'+esc(r.time)+' · شغال طول ما الصفحة مفتوحة</div></div><button class="btn sm" data-act="bell:close">إسكات</button></div>';
  el.style.display='block';
- bellRings=0; if(S.settings.sound!==false) beep();
- if(bellTimer) clearInterval(bellTimer);
- bellTimer=setInterval(function(){ bellRings++; if(bellRings>6){ closeBell(); } else if(S.settings.sound!==false) { beep(); } },1500);
- if(notifSupported() && Notification.permission==='granted'){ try{ new Notification(r.label||'تنبيه',{body:r.time+' — YO MY'}); }catch(e){} }
+ ringStart();
+ systemNotify(r.label||'تنبيه',r.time+' — YO MY');
  render();
 }
 function checkReminders(){
@@ -1991,6 +2010,7 @@ function checkReminders(){
  (S.reminders||[]).forEach(r=>{if(r.on!==false&&String(r.time)===hh&&r.lastFired!==k)due.push(r);});
  (S.habits||[]).forEach(h=>{if(h.time===hh&&scheduled(h,k)&&h.lastFired!==k)due.push({id:h.id,label:'عادة: '+h.title,time:h.time,lastFired:h.lastFired,_source:h});});
  (S.tasks||[]).forEach(t=>{if(!t.done&&t.date===k&&t.time===hh&&t.lastFired!==k)due.push({id:t.id,label:'مهمة: '+t.title,time:t.time,lastFired:t.lastFired,_source:t});});
+ (S.appts||[]).forEach(a=>{if(!a.done&&a.date===k&&a.time===hh&&a.lastFired!==k)due.push({id:a.id,label:'ميعاد: '+a.title,time:a.time,_source:a});});
  due.forEach(r=>{if(r._source){r._source.lastFired=k;fireReminder(Object.assign(r,{lastFired:k}));}else fireReminder(r);n++;});
  return n;
 }
@@ -2009,7 +2029,7 @@ function vReminders(){
   ${timedTasks.length?`<div class="sec-h">مهام ليها تنبيه</div>${timedTasks.map(t=>`<div class="item"><div class="t"><div class="n">${esc(t.title)}</div><div class="m">${esc(fmtS(t.date))} · ${esc(t.time)}</div></div><button class="btn ico" data-act="task:edit" data-id="${t.id}">${ic('edit')}</button></div>`).join('')}`:''}
   <button class="btn acc wide" data-act="rem:ics">ضيف التنبيهات لتقويم الموبايل</button>
   <div class="xs mut">الملف بيشمل التنبيهات والعادات اللي لها وقت والمهام اللي لها تاريخ ووقت. افتحه بتطبيق التقويم ووافق على الاستيراد؛ التقويم يقدر ينبهك حتى لو حياتي مقفول. بعد أي تعديل صدّر الملف من جديد.</div>
-  <button class="btn wide" data-act="rem:test">جرّب الصوت</button><div class="tip">💡 من شاشة المهام: اختار «ميعاد التنبيه». ومن شاشة العادات: حدد الساعة. تقدر تضيفهم كلهم لتقويم الموبايل مرة واحدة.</div>
+  ${ringCard()}<button class="btn wide" data-act="rem:test">جرّب الرنة</button><div class="tip">💡 من شاشة المهام: اختار «ميعاد التنبيه». ومن شاشة العادات: حدد الساعة. تقدر تضيفهم كلهم لتقويم الموبايل مرة واحدة.</div>
   ${ns?(Notification.permission==='granted'?'<div class="xs mut" style="margin-top:8px">إشعارات النظام مفعّلة هنا.</div>':'<button class="btn wide" data-act="rem:perm">فعّل إشعارات النظام</button>'):'<div class="xs mut" style="margin-top:8px">إشعارات النظام مش متاحة من ملف محلي (المتصفح بيمنعها) — اللي شغال هو البانر والصوت.</div>'}
  </div>`;
 }
@@ -2035,7 +2055,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('input',ev=>{
  const t=ev.target;
- if(t.dataset&&t.dataset.bool){ setPath(t.dataset.bind,t.value==='1'); saveSoon(); return; }
+ if(t.dataset&&t.dataset.bool){ setPath(t.dataset.bind,t.value==='1'); save(); return; }
  if(t.dataset&&t.dataset.bind){ setPath(t.dataset.bind,t.type==='number'?(t.value===''?0:Number(t.value)):t.value); if(t.dataset.bind==='settings.theme') applyTheme(); saveSoon(); return; }
  if(t.dataset&&t.dataset.daynote){ day(t.dataset.daynote).note=t.value; saveSoon(); return; }
  if(t.dataset&&t.dataset.review){ const wk=t.dataset.review; S.reviews[wk]=S.reviews[wk]||{}; S.reviews[wk][t.dataset.f||'note']=t.value; saveSoon(); return; }
@@ -3076,6 +3096,7 @@ function bookCard(b){
   <div class="row between xs mut"><span>${done} من ${n} قراءة (${b.chunk} صفحة)</span><span>${b.round>1?'القراءة رقم '+b.round+' للكتاب':''}</span></div>
   <div class="cups pages">${cells}</div>
   <div class="xs mut">${finished?'🎉 خلصت الكتاب':bookPlan(b)+' · الرقم = الصفحة اللي هتقف عندها'}</div>
+  ${b.pdf?`<button class="btn acc wide" data-act="bk:open" data-id="${b.id}">📖 اقرأ الكتاب</button>`:''}
   <div class="row" style="margin-top:10px">${finished?`<button class="btn sm acc" data-act="book:again" data-id="${b.id}">اقراه تاني</button>`:`<button class="btn sm" data-act="book:page" data-id="${b.id}">وقفت عند صفحة…</button>`}<button class="btn sm" data-act="book:idea" data-id="${b.id}">+ فكرة استفدتها</button></div>
   ${(b.ideas||[]).slice(-3).reverse().map(x=>`<div class="item"><div class="t"><div class="n">💡 ${esc(x.text)}</div><div class="m">ص ${x.page} · ${esc(fmtS(x.date))}</div></div></div>`).join('')}
  </div>`;
@@ -3085,7 +3106,8 @@ function vRead(){
  const sorted=books.slice().sort((a,b)=>(bookPos(a)>=a.total)-(bookPos(b)>=b.total));
  return readingChart()+sorted.map(bookCard).join('')+
   (books.length?'':'<div class="card"><div class="empty">ضيف كتابك، وحدد كام صفحة في كل قراءة، وعلّم زي المية.</div></div>')+
-  `<button class="btn acc wide" data-act="book:add">+ كتاب جديد</button>
+  `<button class="btn acc wide" data-act="book:add">+ كتاب ورقي (أسجل الصفحة بإيدي)</button>
+  <button class="btn wide" data-act="bk:add">+ كتاب PDF من الموبايل (أقراه هنا)</button>
   <div class="card"><h3><span class="l">مؤقت القراءة</span></h3><div class="row between"><div class="timer" id="timerEl">${fmtDur(timerMs())}</div><div class="row"><button class="btn ${S.timer.start?'dng':'acc'}" data-act="timer:toggle">${S.timer.start?'وقف':'ابدأ'}</button><button class="btn sm" data-act="timer:reset">تصفير</button></div></div></div>`;
 }
 const bookFields=b=>[
@@ -3169,10 +3191,10 @@ Object.assign(ACT,{
   S.books.push(Object.assign(c,{id:uid(),startAt:Math.max(0,Math.min(c.total,Math.round(r.startAt)||0)),round:1,logs:[],ideas:[]}));save();render();},
  'book:edit':async id=>{const b=bookById(id);if(!b)return;
   const r=await ask('تعديل الكتاب',bookFields(b),'حفظ','مسح الكتاب');if(!r)return;
-  if(r.__del){if(await DEL_('تمسح الكتاب وسجل قرايته؟')){S.books=S.books.filter(x=>x.id!==id);save();render();}return;}
-  const c=cleanBook(r);if(!c)return;Object.assign(b,c);
+  if(r.__del){if(await DEL_('تمسح الكتاب وسجل قرايته؟')){bkDrop(b);S.books=S.books.filter(x=>x.id!==id);save();render();}return;}
+  const c=cleanBook(r);if(!c)return;Object.assign(b,c);if(b.pdf)b.total=b.pages;
   b.startAt=Math.min(b.startAt,b.total);b.logs=b.logs.filter(l=>l.from<b.total).map(l=>Object.assign({},l,{to:Math.min(l.to,b.total)}));save();render();},
- 'book:del':async id=>{if(!await DEL_('تمسح الكتاب وسجل قرايته؟'))return;S.books=S.books.filter(x=>x.id!==id);save();render();},
+ 'book:del':async id=>{if(!await DEL_('تمسح الكتاب وسجل قرايته؟'))return;bkDrop(bookById(id));S.books=S.books.filter(x=>x.id!==id);save();render();},
  'book:cell':async (id,i)=>{const b=bookById(id);if(!b)return;
   const n=Number(i),end=Math.min((n+1)*b.chunk,b.total),pos=bookPos(b);
   if(pos>=end){ if(n+1<sessionsDone(b)&&!await DEL_('هترجع لصفحة '+n*b.chunk+' وتلغي اللي بعدها؟','تمام'))return; setPos(b,n*b.chunk); }
@@ -3377,6 +3399,7 @@ function applyBg(url){
  if(url===undefined){ try{url=localStorage.getItem(BGKEY);}catch(e){url=null;} url=url==='none'?null:(url||BGDEF); }
  $('#bgl').style.backgroundImage=url?'url("'+url+'")':'';
  document.body.classList.toggle('has-bg',!!url);
+ document.documentElement.style.setProperty('--cardbg',url?'url("'+url+'")':'none');
 }
 function setBg(file){
  const src=URL.createObjectURL(file), img=new Image();
@@ -3409,7 +3432,7 @@ function alarmsICS(){
  const DAY=['SU','MO','TU','WE','TH','FR','SA'], all=[0,1,2,3,4,5,6];
  const list=(S.reminders||[]).filter(r=>r.on!==false&&r.time).map(r=>({id:r.id,t:r.label||'تنبيه',time:r.time,days:all,repeat:true}))
   .concat(S.habits.filter(h=>h.time&&(h.days||[]).length).map(h=>({id:h.id,t:'عادة: '+h.title,time:h.time,days:h.days,repeat:true})))
-  .concat(S.tasks.filter(t=>!t.done&&t.time&&t.date).map(t=>({id:t.id,t:'مهمة: '+t.title,time:t.time,date:t.date,days:[dOf(t.date).getDay()],repeat:false})));
+  .concat(S.appts.filter(a=>!a.done&&a.time&&a.date&&a.date>=today()).map(a=>({id:a.id,t:'ميعاد: '+a.title,time:a.time,date:a.date,days:[dOf(a.date).getDay()],repeat:false}))).concat(S.tasks.filter(t=>!t.done&&t.time&&t.date).map(t=>({id:t.id,t:'مهمة: '+t.title,time:t.time,date:t.date,days:[dOf(t.date).getDay()],repeat:false})));
  if(!list.length) return null;
  const e=x=>String(x).replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\r?\n/g,'\\n');
  const stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
@@ -3456,7 +3479,6 @@ function vToday(){
   +pbar('todayPray','🕌 الصلاة',pr,FARD.length)+pbar('todayWater','💧 المية',Math.min(cups,goal),goal)+pbar('todayHabits','🔁 العادات',hdone,hb.length)
   +pbar('todayWork','💪 التمارين',wdone,list.length)+pbar('todayTasks','✅ المهام',tk.filter(t=>t.done).length,tk.length)+'</div>';
  if(dayDone()) h+='<div class="tip">🎉 <b>خلصت ورد النهاردة.</b> اقفل التطبيق وعيش يومك.</div>';
- if(backupDue()) h+='<div class="card"><h3><span class="l">💾 احفظ نسخة من بياناتك</span></h3><div class="sm mut">بياناتك على الموبايل ده بس. النسخة بتحميك لو اتمسحت.</div><div class="row" style="margin-top:8px"><button class="btn acc" data-act="data:export">احفظ دلوقتي</button><button class="btn" data-act="backup:later">بكرة</button></div></div>';
 
  h+='<div class="card"><h3><span class="l">'+ic('check')+' مهام النهاردة</span><button class="btn ico acc" data-act="task:add">+ مهمة</button></h3>'
   +(tk.length?tk.slice(0,5).map(taskRow).join(''):'<div class="empty">مفيش مهام النهاردة.</div>')
@@ -3495,7 +3517,7 @@ function vToday(){
  h+='<div class="sec-h">ملاحظة النهاردة</div><textarea data-daynote="'+k+'" placeholder="الحمد لله على إيه النهاردة؟ واتعلمت إيه؟">'+esc(d.note||'')+'</textarea>';
  h+=streakCard(k)+'</details>';
  if(new Date().getDay()===5) h+='<button class="btn acc wide" data-act="go" data-id="review">النهاردة جمعة: افتح المراجعة الأسبوعية</button>';
- h+='<button class="btn wide" data-act="day:summary">🌙 ملخص يومي</button>';
+ h+='<button class="btn wide" data-act="day:summary">🌙 ملخص يومي</button><button class="btn wide" data-act="look:toggle">رجّع الشكل الجديد</button>';
  return h;
 }
 
@@ -3809,7 +3831,7 @@ Object.assign(ACT,{
 /* ============ إظهار وإخفاء الأقسام ============ */
 function featureSettings(){
  const sel=(key,label)=>'<div class="fld"><label>'+label+'</label><select data-bind="settings.'+key+'" data-bool="1"><option value="1">ظاهر</option><option value="0" '+(S.settings[key]===false?'selected':'')+'>مخفي</option></select></div>';
- return '<div class="card"><h3><span class="l">الصفحة الرئيسية</span></h3><div class="grid2">'+sel('showBars','أشرطة التقدم')+sel('showTimes','مواقيت الصلاة')+sel('showChart','رسمة الأسبوعين')+sel('showQuran','المصحف والختمة')+sel('showQada','صلاة الفوائت')+'<div class="fld"><label>شكل التطبيق</label><select data-bind="settings.look"><option value="new">الجديد</option><option value="classic" '+(S.settings.look==='classic'?'selected':'')+'>القديم</option></select></div></div>'
+ return '<div class="card"><h3><span class="l">الصفحة الرئيسية</span></h3><div class="grid2">'+sel('showCards','بطاقات القرار')+sel('showBars','أشرطة التقدم')+sel('showTimes','مواقيت الصلاة')+sel('showChart','رسمة الأسبوعين')+sel('showQuran','المصحف والختمة')+sel('showQada','صلاة الفوائت')+'<div class="fld"><label>شكل التطبيق</label><select data-bind="settings.look"><option value="new">الجديد</option><option value="classic" '+(S.settings.look==='classic'?'selected':'')+'>القديم</option></select></div></div>'
   +'<div class="grid2"><div class="fld"><label>مدينتك للمواقيت</label><select data-bind="settings.city">'+Object.keys(CITIES).map(k=>'<option value="'+k+'" '+((S.settings.city||'cairo')===k?'selected':'')+'>'+CITIES[k][0]+'</option>').join('')+'</select></div>'
   +'<div class="fld"><label>ورد القرآن (صفحات)</label><input type="number" data-bind="quran.wird" value="'+esc(qs().wird)+'"></div></div>'
   +'</div>';
@@ -3873,7 +3895,6 @@ function vToday2(){
  const card=(t,right,body)=>'<div class="card"><h3><span class="l">'+t+'</span>'+right+'</h3>'+body+'</div>';
  const tile=(act,id,icon,title,val,sub,pct)=>'<button class="t2" data-act="'+act+'" data-id="'+id+'">'+ic(icon)+'<span>'+title+'</span><b>'+val+'</b><small>'+sub+'</small><div class="bar"><i style="width:'+Math.min(100,pct)+'%"></i></div></button>';
  let h='<div class="h2card"><div class="ring2" style="--p:'+sc+'"><div><b>'+sc+'</b><small>من 100</small></div></div><div class="h2txt"><b>يومك</b><span>'+streak()+' يوم متواصل</span>'+(times?'<span id="nextPr">'+nextPrayerText()+'</span>':'')+'</div></div>';
- if(backupDue()) h+=card('احفظ نسخة من بياناتك','','<div class="row"><button class="btn acc" data-act="data:export">احفظ دلوقتي</button><button class="btn" data-act="backup:later">بكرة</button></div>');
  h+=card('الصلاة','<span class="xs mut">'+fardDone(d)+' من 5</span>',chips(k,times));
  let tiles=tile('water:set',Math.min(cups+1,goal),'drop','المية',cups+' / '+goal,'دوس تزوّد كوباية',cups/goal*100);
  tiles+=tile('go','workout','dumbbell','التمرين',wdone+' / '+list.length,esc(dt.title),list.length?wdone/list.length*100:0);
@@ -3892,9 +3913,146 @@ function vToday2(){
   +'<div class="sec-h">الأكل</div>'+['فطار','غدا','عشا'].map(m=>{const t=(d.food||[]).filter(f=>f.meal===m).map(f=>f.text).join(' · ');return '<div class="item"><div class="t"><div class="n">'+m+'</div><div class="m">'+(t?esc(t):'لسه مفيش')+'</div></div><button class="btn ico" data-act="food:set" data-id="'+m+'">'+ic('edit')+'</button></div>';}).join('')
   +'<div class="sec-h">ملاحظة النهاردة</div><textarea data-daynote="'+k+'">'+esc(d.note||'')+'</textarea></details>';
  if(new Date().getDay()===5) h+='<button class="btn wide" data-act="go" data-id="review">المراجعة الأسبوعية</button>';
- h+='<button class="btn wide" data-act="day:summary">ملخص يومي</button><button class="btn wide" data-act="look:classic">رجّع الشكل القديم</button>';
+ h+='<button class="btn wide" data-act="day:summary">ملخص يومي</button><button class="btn wide" data-act="look:toggle">رجّع الشكل القديم</button>';
  return h;
 }
+
+/* ============ الرنة من الجهاز ============ */
+let ringAudio=null, ringName='', ringStopT=null;
+function ringDB(mode,fn){return new Promise((ok,no)=>{const q=indexedDB.open('yomy_files',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=()=>no(q.error);
+ q.onsuccess=()=>{const tx=q.result.transaction('f',mode),r=fn(tx.objectStore('f'));tx.oncomplete=()=>{q.result.close();ok(r.result)};tx.onerror=()=>no(tx.error);};});}
+function ringUse(v){ ringStop(); if(ringAudio){URL.revokeObjectURL(ringAudio.src);ringAudio=null;} ringName=v?v.name:''; if(v){ringAudio=new Audio(URL.createObjectURL(v.blob));ringAudio.loop=true;} }
+try{ ringDB('readonly',st=>st.get('ringtone')).then(v=>{ if(v){ringUse(v); if(S.view==='reminders')render();} }).catch(()=>{}); }catch(e){}
+function ringStart(){
+ ringStop(); if(S.settings.sound===false) return;
+ if(navigator.vibrate) try{navigator.vibrate([500,300,500,300,500]);}catch(e){}
+ const beeps=()=>{ beep(); bellRings=0; bellTimer=setInterval(()=>{ if(++bellRings>6) ringStop(); else beep(); },1500); };
+ if(ringAudio){ ringAudio.muted=false; ringAudio.currentTime=0; ringAudio.play().catch(beeps); ringStopT=setTimeout(ringStop,60000); }
+ else beeps();
+}
+function ringStop(){ if(bellTimer){clearInterval(bellTimer);bellTimer=null;} clearTimeout(ringStopT); if(ringAudio) ringAudio.pause(); if(navigator.vibrate) try{navigator.vibrate(0);}catch(e){} }
+function systemNotify(title,body){
+ if(!notifSupported()||Notification.permission!=='granted') return;
+ const plain=()=>{try{new Notification(title,{body});}catch(e){}};
+ if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(title,{body,icon:'icon-192.png'}):plain()).catch(plain); else plain();
+}
+function ringCard(){ return '<div class="sec-h">الرنة</div><div class="sm mut">'+(ringName?esc(ringName):'الرنة الأصلية')+'</div>'
+ +'<label class="btn wide" style="display:block;text-align:center">اختار رنة من الجهاز<input type="file" id="ringFile" accept="audio/*" style="display:none"></label>'
+ +(ringName?'<button class="btn wide" data-act="ring:reset">رجّع الرنة الأصلية</button>':''); }
+document.addEventListener('change',e=>{ if(e.target.id!=='ringFile')return; const f=e.target.files[0]; if(!f)return;
+ if(f.size>10*1048576){alert('الملف كبير، اختار صوت أقل من ١٠ ميجا.');return;}
+ const v={name:f.name,blob:f}; ringUse(v); render();
+ ringDB('readwrite',st=>st.put(v,'ringtone')).then(()=>toast('اتغيرت الرنة ✓')).catch(()=>alert('الرنة اتختارت بس مش هتتحفظ بعد ما تقفل التطبيق.'));
+});
+/* المتصفح محتاج لمسة قبل ما يسمح بتشغيل الصوت */
+document.addEventListener('pointerdown',function prime(){ if(!ringAudio)return; document.removeEventListener('pointerdown',prime);
+ if(ringAudio.paused){const a=ringAudio;a.muted=true;a.play().then(()=>{if(a.muted){a.pause();a.muted=false;}}).catch(()=>{});} },{passive:true});
+
+/* ============ بطاقات القرار ============ */
+let tkI=0, tkAt=Date.now(), tkX=null;
+function tickerItems(){
+ const k=today(), tm=addDays(k,1);
+ return S.tasks.filter(t=>!t.done&&t.date&&t.date<=k).map(t=>({type:'task',o:t}))
+  .concat(S.appts.filter(a=>!a.done&&a.date>=k&&a.date<=tm).map(a=>({type:'appt',o:a})))
+  .sort((a,b)=>(a.o.date+(a.o.time||'99')).localeCompare(b.o.date+(b.o.time||'99')));
+}
+function tickerCard(dir){
+ const l=tickerItems(), add='<button class="tk-add" data-act="tk:add">+ بطاقة</button>';
+ if(!l.length) return '<div class="tk tk-empty"><span>مفيش حاجة مستنية قرارك</span>'+add+'</div>';
+ tkI=((tkI%l.length)+l.length)%l.length;
+ const x=l[tkI], o=x.o, id=x.type+':'+o.id, k=today(), late=o.date<k;
+ const when=(late?'متأخرة من '+fmtS(o.date):o.date===k?'النهاردة':'بكرة')+(o.time?' · '+o.time:'');
+ return '<div class="tk '+(dir||'')+'"><div class="tk-head"><span class="tk-brand">YO MY<i></i>'+(x.type==='task'?'مهمة':'ميعاد')+'</span>'+add+'</div>'
+  +'<div class="tk-mid"><b class="tk-t">'+esc(o.title)+'</b><span class="tk-when'+(late?' late':'')+'">'+esc(when)+'</span></div>'
+  +'<div class="tk-b"><button class="tk-btn main" data-act="tk:done" data-id="'+id+'">✓ تمت</button><button class="tk-btn" data-act="tk:move" data-id="'+id+'">غيّر الميعاد</button><button class="tk-btn del" data-act="tk:del" data-id="'+id+'">امسح</button></div>'
+  +(l.length>1?'<div class="tk-foot"><div class="tk-line"><i style="animation-delay:-'+Math.min(10,(Date.now()-tkAt)/1000)+'s"></i></div><span>'+(tkI+1)+' / '+l.length+'</span></div>':'')+'</div>';
+}
+function tickerBox(){ if(S.settings.showCards===false) return ''; return '<div id="ticker">'+tickerCard()+'</div>'; }
+function tickerStep(n){ const el=document.getElementById('ticker'); tkAt=Date.now(); if(!el||tickerItems().length<2)return; tkI+=n; el.innerHTML=tickerCard(n>0?'tk-next':'tk-prev'); }
+setInterval(()=>{ if(tkX===null&&!document.hidden&&Date.now()-tkAt>=10000) tickerStep(1); },500);
+document.addEventListener('pointerdown',e=>{ if(e.target.closest('#ticker')){tkX=e.clientX;} },{passive:true});
+document.addEventListener('pointerup',e=>{ if(tkX===null)return; const dx=e.clientX-tkX; tkX=null; tkAt=Date.now(); if(Math.abs(dx)>40) tickerStep(dx<0?1:-1); },{passive:true});
+document.addEventListener('pointercancel',()=>{tkX=null;tkAt=Date.now();});
+function tkFind(id){ const [type,key]=id.split(':'); return {type,o:(type==='task'?S.tasks:S.appts).find(x=>x.id===key)}; }
+Object.assign(ACT,{
+ 'tk:add':async()=>{ await ACT['task:add'](); },
+ 'tk:done':id=>{const {o}=tkFind(id); if(!o)return; o.done=true; tkAt=Date.now(); save(); render(); toast('اتعلمت إنها اتنفذت ✓');},
+ 'tk:move':async id=>{const {o}=tkFind(id); if(!o)return; const r=await ask('ميعاد جديد لـ «'+o.title+'»',[{name:'date',label:'اليوم',type:'date',value:o.date<today()?today():o.date},{name:'time',label:'الساعة (اختياري)',type:'time',value:o.time||''}]);
+  if(!r)return; o.date=r.date||o.date; o.time=r.time||''; o.lastFired=''; tkAt=Date.now(); save(); render();},
+ 'tk:del':async id=>{const {type,o}=tkFind(id); if(!o)return; if(!await DEL_('تمسح «'+o.title+'»؟'))return;
+  if(type==='task') S.tasks=S.tasks.filter(x=>x!==o); else S.appts=S.appts.filter(x=>x!==o); tkAt=Date.now(); save(); render();},
+ 'ring:reset':()=>{ ringUse(null); ringDB('readwrite',st=>st.delete('ringtone')).catch(()=>{}); render(); },
+ 'look:toggle':()=>{ S.settings.look=S.settings.look==='classic'?'new':'classic'; save(); render(); window.scrollTo(0,0); }
+});
+
+/* ============ كتب PDF من الموبايل ============ */
+let bk=null;
+function bkDB(mode,fn){return new Promise((ok,no)=>{const q=indexedDB.open('yomy_books',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=()=>no(q.error);
+ q.onsuccess=()=>{const tx=q.result.transaction('f',mode),r=fn(tx.objectStore('f'));tx.oncomplete=()=>{q.result.close();ok(r.result)};tx.onerror=tx.onabort=()=>{q.result.close();no(tx.error)};};});}
+function bkDrop(b){ if(b&&b.pdf) bkDB('readwrite',st=>st.delete(b.pdf)).catch(()=>{}); }
+function bkPick(done){ const i=document.createElement('input'); i.type='file'; i.accept='application/pdf,.pdf'; i.id='bkFile'; i.style.display='none';
+ document.querySelectorAll('#bkFile').forEach(x=>x.remove()); document.body.appendChild(i); i.onchange=()=>{const f=i.files[0]; i.remove(); if(f) done(f);}; i.click(); }
+async function bkLoad(blob){ const lib=await loadPdfLib(); return lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise; }
+async function bkNew(f){
+ toast('بيفتح الكتاب…'); let pages;
+ try{ const d=await bkLoad(f); pages=d.numPages; d.destroy(); }catch(e){ alert('مقدرتش أقرأ الملف ده. اتأكد إنه PDF سليم ومن غير باسورد.'); return; }
+ const r=await ask('كتاب PDF ('+pages+' صفحة)',[{name:'title',label:'اسم الكتاب',type:'text',value:f.name.replace(/\.pdf$/i,'')},
+  {name:'chunk',label:'كام صفحة في كل قراءة؟',type:'number',value:10},{name:'perWeek',label:'كام قراءة في الأسبوع؟',type:'number',value:5},
+  {name:'startAt',label:'قريت منه لحد صفحة كام قبل كده؟',type:'number',value:0}]);
+ if(!r)return; const c=cleanBook(Object.assign(r,{total:pages})); if(!c)return;
+ const key=uid();
+ try{ await bkDB('readwrite',st=>st.put(f,key)); }catch(e){ alert('مساحة التخزين على الموبايل مش مكفية للكتاب ده.'); return; }
+ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+ S.books.push(Object.assign(c,{id:uid(),pdf:key,pages,page:1,startAt:Math.max(0,Math.min(pages,Math.round(r.startAt)||0)),round:1,logs:[],ideas:[]})); save(); render(); toast('الكتاب اتضاف ✓');
+}
+const bkNum=()=>{const el=document.getElementById('qnum'); if(el&&bk) el.textContent='ص '+bk.b.page+' / '+bk.b.pages;};
+function bkScrollTo(p){ const box=document.getElementById('qpage'), el=box&&box.querySelector('[data-p="'+p+'"]'); if(el) box.scrollTop=el.offsetTop; }
+async function bkPaint(el){
+ if(!bk||!el.isConnected||!el.dataset.near||el.firstChild) return;
+ const pg=await bk.doc.getPage(Number(el.dataset.p)), base=pg.getViewport({scale:1});
+ const vp=pg.getViewport({scale:el.clientWidth/base.width*Math.min(window.devicePixelRatio||1,2)});
+ const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+ await pg.render({canvasContext:c.getContext('2d'),canvas:c,viewport:vp}).promise;
+ if(el.isConnected&&el.dataset.near){ el.style.aspectRatio=base.width+'/'+base.height; el.replaceChildren(c); }
+}
+async function bkDraw(){
+ const box=document.getElementById('qpage'); if(!box||!bk) return;
+ const z=S.settings.bookZoom||100, at=bk.b.page, first=(await bk.doc.getPage(1)).getViewport({scale:1});
+ box.onscroll=null; if(bk.obs) bk.obs.disconnect();
+ let h=''; for(let p=1;p<=bk.b.pages;p++) h+='<div class="qp" data-p="'+p+'" style="width:'+z+'%;aspect-ratio:'+first.width+'/'+first.height+'"></div>';
+ box.innerHTML=h; bkScrollTo(at); bkNum();
+ bk.obs=new IntersectionObserver(list=>list.forEach(e=>{const el=e.target;
+  if(e.isIntersecting){ el.dataset.near='1'; bk.chain=bk.chain.then(()=>bkPaint(el)).catch(()=>{}); } else { delete el.dataset.near; el.replaceChildren(); }}),{root:box,rootMargin:'120% 0px'});
+ box.querySelectorAll('.qp').forEach(el=>bk.obs.observe(el));
+ box.onscroll=()=>{ if(!bk||bk.tick)return; bk.tick=requestAnimationFrame(()=>{ if(!bk)return; bk.tick=0;
+  const a=box.querySelectorAll('.qp'), end=box.scrollTop+box.clientHeight>=box.scrollHeight-4, line=box.scrollTop+box.clientHeight*0.4;
+  let lo=0,hi=a.length-1; while(lo<hi){const m=(lo+hi+1)>>1; if(a[m].offsetTop<=line) lo=m; else hi=m-1;}
+  const p=end?a.length:lo+1; if(p!==bk.b.page){ bk.b.page=p; bkNum(); clearTimeout(bk.t); bk.t=setTimeout(save,300); }
+ });};
+}
+Object.assign(ACT,{
+ 'bk:add':()=>bkPick(bkNew),
+ 'bk:open':async id=>{ const b=bookById(id); if(!b||bk||document.getElementById('qreader'))return;
+  let blob; try{ blob=await bkDB('readonly',st=>st.get(b.pdf)); }catch(e){}
+  if(!blob){ if(await DEL_('ملف الكتاب مش موجود على الموبايل ده. تختاره تاني؟','اختار الملف'))
+    bkPick(async f=>{ try{ const d=await bkLoad(f); const n=d.numPages; d.destroy(); if(n!==b.pages){alert('الملف ده عدد صفحاته مختلف.');return;} await bkDB('readwrite',st=>st.put(f,b.pdf)); toast('رجع الملف ✓ دوس اقرأ'); }catch(e){alert('مقدرتش أقرأ الملف ده.');} });
+    return; }
+  try{
+   toast('بيفتح الكتاب…'); const doc=await bkLoad(blob);
+   bk={b,doc,chain:Promise.resolve()}; b.page=Math.max(1,Math.min(b.pages,Math.max(b.page||1,bookPos(b))));
+   const el=document.createElement('div'); el.id='qreader'; el.dataset.light=qs().light;
+   el.innerHTML='<div class="qbar"><button class="btn" data-act="bk:close">إغلاق</button><button class="btn" data-act="bk:jump" id="qnum"></button><button class="btn" data-act="bk:light">الإضاءة</button><button class="btn" data-act="bk:zoom">تكبير</button></div><div id="qpage"></div>';
+   document.body.appendChild(el); await bkDraw();
+  }catch(e){ alert('مقدرتش أفتح الكتاب ده.'); }
+ },
+ 'bk:close':async()=>{ if(!bk)return; const {b,doc,obs}=bk; if(obs)obs.disconnect(); bk=null; document.getElementById('qreader').remove(); doc.destroy(); save();
+  const p=b.page, pos=bookPos(b);
+  if(p>1&&p>pos){ if(p-pos>b.chunk*2&&!await DEL_('أحسب إنك قريت لحد صفحة '+p+'؟','أيوه، احسبها')){ render(); return; } setPos(b,p); toast('اتسجلت قرايتك لحد ص '+p); }
+  else render(); },
+ 'bk:jump':async()=>{ if(!bk)return; const r=await ask('روح لصفحة',[{name:'p',label:'من 1 إلى '+bk.b.pages,type:'number'}]); if(r&&r.p>0&&bk){ bk.b.page=Math.max(1,Math.min(bk.b.pages,Math.round(r.p))); save(); bkScrollTo(bk.b.page); bkNum(); } },
+ 'bk:light':()=>{ const q=qs(); q.light={cream:'night',night:'white',white:'cream'}[q.light]||'cream'; save(); document.getElementById('qreader').dataset.light=q.light; },
+ 'bk:zoom':()=>{ S.settings.bookZoom={100:130,130:160,160:100}[S.settings.bookZoom||100]; save(); bkDraw(); }
+});
 
 /* ============ التشغيل ============ */
 S=loadState();
@@ -3910,6 +4068,11 @@ if(S.settings.upgradeRev<3){
  S.sections.forEach(x=>{ if(x.key==='matrix'||x.key==='log'||(x.key==='maps'&&!(S.maps||[]).length)) x.visible=false; });
  if(S.view==='home') S.view='today';
  S.settings.upgradeRev=3; save();
+}
+if(!S.settings.navRev){
+ /* مرة واحدة: نحافظ على الشريط السفلي الحالي، وبعدها الترتيب من الإعدادات هو اللي يحكم */
+ if(S.settings.look!=='classic'){const f=['today','salah','mushaf','workout'].map(k=>S.sections.find(x=>x.key===k)).filter(Boolean);S.sections=f.concat(S.sections.filter(x=>!f.includes(x)));}
+ S.settings.navRev=1; save();
 }
 day(today());
 lockInit();
