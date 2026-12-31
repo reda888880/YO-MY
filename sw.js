@@ -10,4 +10,5 @@ async function rollback(){ if(await caches.has('yomy-prev')){ const p=await cach
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url); if(e.request.method!=='GET'||u.origin!==self.location.origin)return;
  if(u.searchParams.has('t')||u.searchParams.has('u'))return;
  if(u.searchParams.has('rollback')){ e.respondWith(rollback()); return; }
+ if(u.pathname.endsWith('.png')){ e.respondWith(fetch(e.request,{cache:'reload'}).then(r=>r.ok?r:caches.match(e.request)).catch(()=>caches.match(e.request))); return; }
  e.respondWith((async()=>{const c=await caches.open('yomy-app'); return (await c.match(e.request,{ignoreSearch:true}))||fetch(e.request);})());});

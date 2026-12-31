@@ -668,7 +668,7 @@ function taskRow(t){
   <button class="btn ico" data-act="task:edit" data-id="${t.id}">${ic('edit')}</button></div>`;
 }
 function apptRow(a){
- return `<div class="item"><div class="t"><div class="n">${esc(a.title)}</div><div class="m">${a.time?esc(a.time)+' · ':''}${esc(fmtS(a.date))}${a.note?' · '+esc(a.note):''} ${mBtn('appt',a)}</div></div><button class="btn ico" data-act="appt:edit" data-id="${a.id}">${ic('edit')}</button></div>`;
+ return `<div class="item"><button class="chk ${a.done?'on':''}" data-act="appt:toggle" data-id="${a.id}">✓</button><div class="t"><div class="n" style="${a.done?'text-decoration:line-through;opacity:.6':''}">${esc(a.title)}</div><div class="m">${a.time?esc(a.time)+' · ':''}${esc(fmtS(a.date))}${a.note?' · '+esc(a.note):''} ${mBtn('appt',a)}</div></div><button class="btn ico" data-act="appt:edit" data-id="${a.id}">${ic('edit')}</button></div>`;
 }
 
 /* ============ مصفوفة أيزنهاور ============ */
@@ -1611,6 +1611,7 @@ const ACT={
    {name:'date',label:'اليوم',type:'date',value:dflt},{name:'time',label:'الساعة',type:'time'},
    {name:'note',label:'تفاصيل (اختياري)',type:'text'},{name:'media',label:'صوت أو صورة (اختياري)',type:'media'}]);
   if(!r)return; const md=r.media||[]; if(!r.title) r.title=mTitle(md); if(!r.title)return;S.appts.push({id:uid(),media:md,title:r.title,date:r.date||dflt,time:r.time||'',note:r.note||''});save();render();},
+ 'appt:toggle':id=>{const a=S.appts.find(x=>x.id===id);if(!a)return;a.done=!a.done;save();render();},
  'appt:edit':async id=>{const a=S.appts.find(x=>x.id===id);if(!a)return;
   const r=await ask('تعديل الميعاد',[{name:'title',label:'الميعاد',type:'text',value:a.title},
    {name:'date',label:'اليوم',type:'date',value:a.date},{name:'time',label:'الساعة',type:'time',value:a.time||''},
@@ -3846,7 +3847,7 @@ Object.assign(ACT,{
  'q:jump':async()=>{const r=await ask('روح لصفحة',[{name:'p',label:'رقم صفحة المصحف (1 إلى 604)',type:'number'}]); if(r&&r.p>0) qGo(Number(r.p)+1,true);}
 });
 /* ============ إظهار وإخفاء الأقسام ============ */
-const APPV='2026.12.31-ba8616';
+const APPV='2026.12.31-135507';
 async function appUpdate(){
  if(!window.caches){toast('التحديث بيشتغل من نسخة الموقع بس');return;}
  let nv; try{ const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw 0; nv=await r.json(); }catch(e){ toast('مفيش نت أو الموقع مش متاح. التطبيق شغال زي ما هو'); return; }
@@ -3935,7 +3936,7 @@ function arrangeHome(h){ const a=h.split('\x01'), parts={}; for(let i=1;i<a.leng
  const off=S.settings.homeOff||{}; return homeOrder().filter(k=>!off[k]).map(k=>parts[k]||'').join('')+(parts.end||''); }
 function homeSettings(){ const off=S.settings.homeOff||{}; return '<details class="card"><summary><b>ترتيب وإخفاء كروت الرئيسية</b></summary>'+homeOrder().map(k=>'<div class="item"><div class="t"><div class="n" style="'+(off[k]?'opacity:.45':'')+'">'+HOME_CARDS[k]+'</div></div><button class="btn ico" data-act="home:up" data-id="'+k+'" aria-label="لفوق">▲</button><button class="btn ico" data-act="home:down" data-id="'+k+'" aria-label="لتحت">▼</button><button class="btn ico" data-act="home:vis" data-id="'+k+'">'+(off[k]?'مخفي':'ظاهر')+'</button></div>').join('')+'</details>'; }
 function myCard(){
- const k=today(), tk=tasksOn(k), ap=S.appts.filter(a=>a.date>=k).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))), nt=S.notes.slice().reverse();
+ const k=today(), tk=tasksOn(k).filter(t=>!t.done), ap=S.appts.filter(a=>!a.done&&a.date>=k).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))), nt=S.notes.slice().reverse();
  const tap=(h,act,id)=>h.replace('<div class="t">','<div class="t" data-act="'+act+'" data-id="'+id+'">');
  const sec=(t,list,row,empty,go)=>'<div class="sec-h">'+t+'</div>'+(list.length?list.slice(0,4).map(row).join(''):'<div class="empty">'+empty+'</div>')+(list.length>4?'<button class="btn wide" data-act="go" data-id="'+go+'">الكل ('+list.length+')</button>':'');
  return '<div class="card" id="mycard"><h3><span class="l">مهامي</span><button class="btn ico acc" data-act="my:clip" aria-label="ضيف مهمة أو موعد أو ملاحظة" style="font-size:20px">📎</button></h3>'
